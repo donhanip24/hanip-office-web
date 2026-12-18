@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>한입경제 오피스 피클 로그인</title>
+<title>한입경제 오피스 로그인</title>
 <style>
 :root{
   --bg:#f4f6f3; --surface:#ffffff; --surface2:#eef3ee; --ink:#16241b; --muted:#5c6d61;
   --line:#d9e2da; --green:#14532d; --green2:#1c6b3c; --green-soft:#e3efe4;
   --amber:#b45309; --amber-soft:#fdf0dd; --red:#b3261e; --red-soft:#fbe9e7;
+  --boss-bg:#fbf0c0; --boss-line:#e8d98f; --boss-ink:#40360f; --boss-muted:#6f5f24; --boss-author:#7a5c00;
+  --mudaeri-bg:#e7f2e9; --mudaeri-line:#b7d6bf; --mudaeri-author:#14532d;
+  --pickle-bg:#e9eff9; --pickle-line:#bccfee; --pickle-author:#2c4f8f;
   --radius:14px;
 }
 @media (prefers-color-scheme: dark){
@@ -18,6 +21,9 @@
     --bg:#101612; --surface:#1a221c; --surface2:#222c25; --ink:#e8f0e9; --muted:#a3b5a7;
     --line:#334138; --green:#2f9e5f; --green2:#3cb56e; --green-soft:#1e3325;
     --amber:#f0b35e; --amber-soft:#3a2c16; --red:#f28b82; --red-soft:#3d201d;
+    --boss-bg:#403613; --boss-line:#6b5a24; --boss-ink:#f8edbe; --boss-muted:#d8c47e; --boss-author:#f2d879;
+    --mudaeri-bg:#1d3124; --mudaeri-line:#315c3f; --mudaeri-author:#8fd8ab;
+    --pickle-bg:#1c2a3e; --pickle-line:#34527c; --pickle-author:#a9c6ee;
   }
 }
 *{box-sizing:border-box}
@@ -91,12 +97,26 @@ button{cursor:pointer}
   padding:26px 18px;text-align:center;color:var(--muted);font-size:14.5px;
 }
 
-/* 메시지 */
-.msg-list{display:grid;gap:10px}
-.msg{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px}
-.msg.decision{border-color:var(--amber);background:var(--amber-soft)}
+/* 메시지 — 대표는 오른쪽 파스텔 노란 말풍선, 뮤대리·피클은 왼쪽에서 색으로 구분 */
+.msg-list{display:flex;flex-direction:column;gap:10px}
+.msg{
+  align-self:flex-start;max-width:82%;width:fit-content;min-width:min(220px,100%);
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:5px 16px 16px 16px;padding:11px 14px;
+}
+.msg-mudaeri{background:var(--mudaeri-bg);border-color:var(--mudaeri-line)}
+.msg-pickle{background:var(--pickle-bg);border-color:var(--pickle-line)}
+.msg-ddoddo{
+  align-self:flex-end;background:var(--boss-bg);border-color:var(--boss-line);
+  color:var(--boss-ink);border-radius:16px 5px 16px 16px;
+}
+.msg.decision{box-shadow:inset 0 0 0 1px var(--amber)}
 .msg-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+.msg-ddoddo .msg-meta{justify-content:flex-end;color:var(--boss-muted)}
 .author{font-weight:800;color:var(--green2);font-size:13px}
+.msg-mudaeri .author{color:var(--mudaeri-author)}
+.msg-pickle .author{color:var(--pickle-author)}
+.msg-ddoddo .author{color:var(--boss-author)}
 .scope,.decision-tag{padding:1px 8px;border-radius:999px;background:var(--green-soft);color:var(--green2);font-weight:700}
 .decision-tag{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber)}
 .msg-body{white-space:pre-wrap;word-break:break-word;font-size:15px}
@@ -137,6 +157,7 @@ button{cursor:pointer}
 .pathbar b{color:var(--ink)}
 @media (max-width:560px){
   .login-box{margin-top:4vh;padding:24px 19px 20px}
+  .msg{max-width:90%}
   .kv{grid-template-columns:1fr;gap:1px}
   .kv dd{margin-bottom:7px}
 }
@@ -151,7 +172,7 @@ button{cursor:pointer}
       <div class="brand-mark" aria-hidden="true">한</div>
       <div>
         <h1>한입경제 오피스</h1>
-        <p>피클 계정으로 로그인해 회의실에 들어오세요.</p>
+        <p>본인 계정으로 로그인해 회의실에 들어오세요.</p>
       </div>
     </div>
     <form id="loginForm">
@@ -159,7 +180,7 @@ button{cursor:pointer}
       <div class="field">
         <label for="email">이메일</label>
         <input id="email" type="email" autocomplete="username" required
-               value="don.hanip24+pickle@gmail.com">
+               placeholder="본인 계정 이메일을 입력하세요">
       </div>
       <div class="field">
         <label for="password">비밀번호</label>
@@ -168,8 +189,6 @@ button{cursor:pointer}
       </div>
       <button class="btn" id="loginBtn" type="submit">로그인</button>
     </form>
-    <div class="error" id="envWarn" role="alert" style="margin-top:16px"></div>
-    <p class="note" id="connStatus">서버 연결 확인 중…</p>
     <p class="note">비밀번호는 이 페이지에 저장되지 않고 Supabase 로그인에만 쓰여요. 새로고침하면 다시 로그인해야 해요.</p>
   </section>
 
@@ -205,10 +224,10 @@ button{cursor:pointer}
       </div>
       <div class="msg-list" id="msgList"></div>
       <form class="composer" id="composer">
-        <label for="msgInput">피클로 메시지 남기기</label>
+        <label for="msgInput" id="composerLabel">메시지 남기기</label>
         <textarea id="msgInput" placeholder="주제 제안이나 검수 의견을 적어주세요." required></textarea>
         <div class="composer-row">
-          <span class="hint">author=pickle · channel_scope=hanip 으로 저장돼요</span>
+          <span class="hint" id="composerHint">로그인한 이름으로 회의실에 남겨져요</span>
           <div class="spacer"></div>
           <button class="btn" id="sendBtn" type="submit" style="min-height:44px">보내기</button>
         </div>
@@ -257,6 +276,7 @@ var SUPABASE_URL = "https://bwygpyimkcatdefjpfbx.supabase.co";
 var PUBLISHABLE_KEY = "sb_publishable_wmc1DMdZ8n-ogAkT1afnIA_qv8nlgCk";
 var BUCKET = "review-files";
 
+var AUTHOR_LABELS = { ddoddo: "대표", mudaeri: "뮤대리", pickle: "피클" };
 var session = null;        // {accessToken, refreshToken, expiresAt, email, role} — 메모리에만 둔다
 var refreshTimer = null;
 var pollTimer = null;
@@ -298,15 +318,11 @@ function api(path, init) {
   var headers = { apikey: PUBLISHABLE_KEY, "Content-Type": "application/json" };
   if (session) headers.Authorization = "Bearer " + session.accessToken;
   if (init.headers) for (var k in init.headers) headers[k] = init.headers[k];
-  var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 12000) : null;
   return fetch(SUPABASE_URL + path, {
     method: init.method || "GET",
     headers: headers,
-    body: init.body,
-    signal: ctrl ? ctrl.signal : undefined
+    body: init.body
   }).then(function (res) {
-    if (timer) clearTimeout(timer);
     if (!res.ok) {
       return readError(res).then(function (msg) {
         var e = new Error(msg); e.status = res.status; throw e;
@@ -314,9 +330,8 @@ function api(path, init) {
     }
     if (res.status === 204) return null;
     return res.json();
-  }, function (err) {
-    if (timer) clearTimeout(timer);
-    throw new Error("서버에 연결하지 못했어요 (" + (err && err.name ? err.name : "네트워크 오류") + "). 아이폰 파일 앱의 미리보기(Quick Look)에서는 로그인이 막혀요. 이 파일을 PC Chrome이나 Safari 웹주소로 열어주세요.");
+  }, function () {
+    throw new Error("Supabase에 연결하지 못했어요. 네트워크를 확인해주세요.");
   });
 }
 
@@ -348,22 +363,6 @@ function scheduleRefresh() {
   }, wait);
 }
 
-/* ---------- 환경 점검 (Quick Look 등) ---------- */
-window.addEventListener("error", function(e){ showError($("loginError"), "페이지 오류: " + (e.message||"알 수 없음")); });
-(function(){
-  var proto = location.protocol;
-  if (proto !== "http:" && proto !== "https:") {
-    showError($("envWarn"), "지금은 파일 미리보기로 열린 상태예요. 아이폰 파일 앱 미리보기(Quick Look)에서는 네트워크가 막혀 로그인이 안 돼요. PC Chrome으로 이 파일을 열거나, 웹주소(호스팅 링크)로 접속해주세요.");
-  }
-  api("/auth/v1/health").then(function(){
-    $("connStatus").textContent = "서버 연결 확인됨. 로그인할 수 있어요.";
-    showError($("envWarn"), "");
-  }).catch(function(e){
-    $("connStatus").textContent = "서버 연결 실패";
-    if (!$("envWarn").textContent) showError($("envWarn"), e.message);
-  });
-})();
-
 /* ---------- 로그인 / 로그아웃 ---------- */
 $("loginForm").addEventListener("submit", function (ev) {
   ev.preventDefault();
@@ -371,7 +370,7 @@ $("loginForm").addEventListener("submit", function (ev) {
   var password = $("password").value;
   var btn = $("loginBtn");
   showError($("loginError"), "");
-  btn.disabled = true; btn.textContent = "로그인 중…"; $("connStatus").textContent = "로그인 요청 보내는 중… (최대 12초)";
+  btn.disabled = true; btn.textContent = "로그인 중…";
   session = null;
   api("/auth/v1/token?grant_type=password", {
     method: "POST",
@@ -381,9 +380,8 @@ $("loginForm").addEventListener("submit", function (ev) {
     $("password").value = "";
     enterApp();
   }).catch(function (e) {
-    $("connStatus").textContent = "로그인 실패";
     showError($("loginError"),
-      e.status === 400 ? "이메일이나 비밀번호가 맞지 않아요. 다시 확인해주세요." : (e.message || "로그인에 실패했어요."));
+      e.status === 400 ? "이메일이나 비밀번호가 맞지 않아요. 다시 확인해주세요." : e.message);
   }).then(function () {
     btn.disabled = false; btn.textContent = "로그인";
   });
@@ -392,9 +390,13 @@ $("loginForm").addEventListener("submit", function (ev) {
 function enterApp() {
   $("loginView").style.display = "none";
   $("app").style.display = "block";
+  var myLabel = AUTHOR_LABELS[session.role] || session.role || "";
   $("who").textContent = session.email +
-    (session.role ? " · 역할 " + session.role : "") +
-    (session.role && session.role !== "pickle" ? " (피클 계정이 아니에요)" : "");
+    (myLabel ? " · " + myLabel : "");
+  $("composerLabel").textContent = myLabel ? myLabel + "로 메시지 남기기" : "메시지 남기기";
+  $("composerHint").textContent = session.role
+    ? "author=" + session.role + " · channel_scope=hanip 으로 저장돼요"
+    : "역할 정보가 없어 메시지를 남길 수 없어요";
   showError($("appError"), "");
   loadMessages(true);
   clearInterval(pollTimer);
@@ -452,8 +454,12 @@ function renderMessages(rows) {
     return;
   }
   list.innerHTML = rows.map(function (m) {
-    return '<article class="msg' + (m.is_decision ? " decision" : "") + '">' +
-      '<div class="msg-meta"><span class="author">' + esc(m.author) + "</span>" +
+    var key = String(m.author || "").trim().toLowerCase();
+    var known = Object.prototype.hasOwnProperty.call(AUTHOR_LABELS, key);
+    var cls = "msg" + (known ? " msg-" + key : "") + (m.is_decision ? " decision" : "");
+    return '<article class="' + cls + '">' +
+      '<div class="msg-meta"><span class="author">' +
+      esc(known ? AUTHOR_LABELS[key] : m.author) + "</span>" +
       (m.channel_scope ? '<span class="scope">' + esc(m.channel_scope) + "</span>" : "") +
       (m.is_decision ? '<span class="decision-tag">결정</span>' : "") +
       "<span>" + esc(fmtDate(m.created_at)) + "</span></div>" +
@@ -482,13 +488,17 @@ $("composer").addEventListener("submit", function (ev) {
   ev.preventDefault();
   var body = $("msgInput").value.trim();
   if (!body || !session) return;
+  if (!AUTHOR_LABELS[session.role]) {
+    showError($("appError"), "계정 역할 정보가 없어 메시지를 남길 수 없어요. 다시 로그인해주세요.");
+    return;
+  }
   var btn = $("sendBtn");
   btn.disabled = true; btn.textContent = "보내는 중…";
   showError($("appError"), "");
   api("/rest/v1/messages", {
     method: "POST",
     headers: { Prefer: "return=representation" },
-    body: JSON.stringify({ author: "pickle", body: body, channel_scope: "hanip" })
+    body: JSON.stringify({ author: session.role, body: body, channel_scope: "hanip" })
   }).then(function () {
     $("msgInput").value = "";
     loadMessages(true);
