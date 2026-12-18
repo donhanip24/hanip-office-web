@@ -214,7 +214,7 @@ button{cursor:pointer}
       </div>
       <button class="btn" id="loginBtn" type="submit">로그인</button>
     </form>
-    <p class="note">비밀번호는 이 페이지에 저장되지 않고 Supabase 로그인에만 쓰여요. 새로고침하면 다시 로그인해야 해요.</p>
+    <p class="note" id="loginNote">비밀번호는 저장되지 않아요. 한 번 로그인하면 이 기기에서 자동으로 로그인돼요. 로그아웃하면 자동 로그인이 풀려요.</p>
   </section>
 
   <!-- 로그인 후 -->
@@ -330,7 +330,8 @@ var PUBLISHABLE_KEY = "sb_publishable_wmc1DMdZ8n-ogAkT1afnIA_qv8nlgCk";
 var BUCKET = "review-files";
 
 var AUTHOR_LABELS = { ddoddo: "대표", mudaeri: "뮤대리", pickle: "피클님" };
-var session = null;        // {accessToken, refreshToken, expiresAt, email, role} — 메모리에만 둔다
+var SESSION_KEY = "hanip-office-web-supabase-session";
+var session = null;        // {accessToken, refreshToken, expiresAt, email, role} — 이 기기 localStorage에 남겨 자동 로그인한다 (비밀번호는 저장하지 않음)
 var refreshTimer = null;
 var pollTimer = null;
 var filePrefix = "";
@@ -388,6 +389,37 @@ function api(path, init) {
   });
 }
 
+function saveSession() {
+  try {
+    if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  } catch (e) { /* 저장 공간이 막혀도 이번 화면의 로그인은 계속 동작한다 */ }
+}
+function loadSavedSession() {
+  try {
+    var raw = localStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    var p = JSON.parse(raw);
+    if (!p || typeof p.accessToken !== "string" || !p.accessToken ||
+        typeof p.refreshToken !== "string" || !p.refreshToken ||
+        typeof p.expiresAt !== "number" || typeof p.email !== "string") {
+      clearSavedSession();
+      return null;
+    }
+    return {
+      accessToken: p.accessToken,
+      refreshToken: p.refreshToken,
+      expiresAt: p.expiresAt,
+      email: p.email,
+      role: AUTHOR_LABELS[p.role] ? p.role : null
+    };
+  } catch (e) {
+    clearSavedSession();
+    return null;
+  }
+}
+function clearSavedSession() {
+  try { localStorage.removeItem(SESSION_KEY); } catch (e) { /* 무시 */ }
+}
 function setSession(data, fallbackEmail) {
   var role = data.user && data.user.app_metadata && data.user.app_metadata.office_role;
   session = {
@@ -397,7 +429,22 @@ function setSession(data, fallbackEmail) {
     email: (data.user && data.user.email) || fallbackEmail || "",
     role: role || null
   };
+  saveSession();
   scheduleRefresh();
+}
+function refreshSavedSession() {
+  // api()가 session.accessToken을 Authorization에 붙이므로, 갱신 요청 전에
+  // 만료된 토큰을 떼어낸다. apikey만으로 refresh_token grant가 동작한다.
+  var refreshToken = session.refreshToken;
+  var email = session.email;
+  session = null;
+  return api("/auth/v1/token?grant_type=refresh_token", {
+    method: "POST",
+    body: JSON.stringify({ refresh_token: refreshToken })
+  }).then(function (data) {
+    setSession(data, email);
+    return session;
+  });
 }
 function scheduleRefresh() {
   clearTimeout(refreshTimer);
@@ -405,12 +452,7 @@ function scheduleRefresh() {
   var wait = Math.max(5000, session.expiresAt - Date.now() - 60000);
   refreshTimer = setTimeout(function () {
     if (!session) return;
-    api("/auth/v1/token?grant_type=refresh_token", {
-      method: "POST",
-      body: JSON.stringify({ refresh_token: session.refreshToken })
-    }).then(function (data) {
-      setSession(data, session.email);
-    }).catch(function () {
+    refreshSavedSession().catch(function () {
       logout("로그인이 만료됐어요. 다시 로그인해주세요.");
     });
   }, wait);
@@ -425,6 +467,7 @@ $("loginForm").addEventListener("submit", function (ev) {
   showError($("loginError"), "");
   btn.disabled = true; btn.textContent = "로그인 중…";
   session = null;
+  clearSavedSession();
   api("/auth/v1/token?grant_type=password", {
     method: "POST",
     body: JSON.stringify({ email: email, password: password })
@@ -461,6 +504,7 @@ function enterApp() {
 function logout(message) {
   var token = session && session.accessToken;
   session = null;
+  clearSavedSession();
   clearTimeout(refreshTimer);
   clearInterval(pollTimer);
   loaded = { topics: false, published: false, files: false };
@@ -750,6 +794,33 @@ function openFile(path, btn) {
     .then(function () { btn.disabled = false; btn.textContent = "열기/받기"; });
 }
 $("refreshFiles").addEventListener("click", loadFiles);
+
+/* ---------- 자동 로그인 복원 ---------- */
+(function restoreSession() {
+  var saved = loadSavedSession();
+  if (!saved) return;
+  session = saved;
+  if (saved.expiresAt - Date.now() > 60000) {
+    scheduleRefresh();
+    enterApp();
+    return;
+  }
+  // 액세스 토큰이 만료됐거나 곧 만료되면 refresh_token으로 조용히 갱신한다.
+  $("loginBtn").disabled = true;
+  $("loginBtn").textContent = "자동 로그인 중…";
+  $("loginNote").textContent = "저장된 로그인으로 자동 로그인하고 있어요…";
+  refreshSavedSession().then(function () {
+    enterApp();
+  }).catch(function () {
+    clearSavedSession();
+    session = null;
+    showError($("loginError"), "자동 로그인이 만료됐어요. 다시 로그인해주세요.");
+  }).then(function () {
+    $("loginBtn").disabled = false;
+    $("loginBtn").textContent = "로그인";
+    $("loginNote").textContent = "비밀번호는 저장되지 않아요. 한 번 로그인하면 이 기기에서 자동으로 로그인돼요. 로그아웃하면 자동 로그인이 풀려요.";
+  });
+})();
 </script>
 </body>
 </html>
