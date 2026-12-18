@@ -13,7 +13,7 @@
   --amber:#b45309; --amber-soft:#fdf0dd; --red:#b3261e; --red-soft:#fbe9e7;
   --boss-bg:#fbf0c0; --boss-line:#e8d98f; --boss-ink:#40360f; --boss-muted:#6f5f24; --boss-author:#7a5c00;
   --mudaeri-bg:#e7f2e9; --mudaeri-line:#b7d6bf; --mudaeri-author:#14532d;
-  --pickle-bg:#e9eff9; --pickle-line:#bccfee; --pickle-author:#2c4f8f;
+  --pickle-bg:#ffffff; --pickle-line:#d9e2da; --pickle-author:#2c4f8f;
   --radius:14px;
 }
 @media (prefers-color-scheme: dark){
@@ -23,7 +23,7 @@
     --amber:#f0b35e; --amber-soft:#3a2c16; --red:#f28b82; --red-soft:#3d201d;
     --boss-bg:#403613; --boss-line:#6b5a24; --boss-ink:#f8edbe; --boss-muted:#d8c47e; --boss-author:#f2d879;
     --mudaeri-bg:#1d3124; --mudaeri-line:#315c3f; --mudaeri-author:#8fd8ab;
-    --pickle-bg:#1c2a3e; --pickle-line:#34527c; --pickle-author:#a9c6ee;
+    --pickle-bg:transparent; --pickle-line:#334138; --pickle-author:#a9c6ee;
   }
 }
 *{box-sizing:border-box}
@@ -32,11 +32,10 @@ body{
   margin:0; background:var(--bg); color:var(--ink);
   font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   line-height:1.55;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 210px}
 
 /* ---------- 로그인 ---------- */
 .login-box{max-width:430px;margin:9vh auto 0;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px 26px 26px}
@@ -97,7 +96,7 @@ button{cursor:pointer}
   padding:26px 18px;text-align:center;color:var(--muted);font-size:14.5px;
 }
 
-/* 메시지 — 대표는 오른쪽 파스텔 노란 말풍선, 뮤대리·피클은 왼쪽에서 색으로 구분 */
+/* 메시지 — 대표는 오른쪽 파스텔 노란 말풍선, 뮤대리는 세이지, 피클님은 음영 없는 흰색/투명 */
 .msg-list{display:flex;flex-direction:column;gap:10px}
 .msg{
   align-self:flex-start;max-width:82%;width:fit-content;min-width:min(220px,100%);
@@ -121,9 +120,11 @@ button{cursor:pointer}
 .decision-tag{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber)}
 .msg-body{white-space:pre-wrap;word-break:break-word;font-size:15px}
 .composer{
-  position:sticky;bottom:0;margin-top:16px;background:var(--surface);
-  border:1px solid var(--line);border-radius:16px;padding:14px;
-  padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  width:min(848px,calc(100% - 32px));z-index:50;margin:0;background:var(--surface);
+  border:1px solid var(--line);border-radius:16px 16px 0 0;padding:14px;
+  box-shadow:0 -6px 24px rgba(0,0,0,.08);
 }
 .composer label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
 .composer textarea{
