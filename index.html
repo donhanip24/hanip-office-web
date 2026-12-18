@@ -176,7 +176,7 @@ button{cursor:pointer}
 @media (prefers-color-scheme:dark){.r1{background:#2a2438}.r2{background:#1d2c3a}.r3{background:#38242e}.r4{background:#1e3325}}
 .char{display:flex;align-items:center;gap:8px;margin-top:10px}
 .avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
-.av-boss{background:linear-gradient(180deg,#3a2a1a 0 34%,#f2c99a 34% 100%);color:#3a2a1a;padding-top:12px}.av-mu{background:#1c6b3c}.av-pk{background:#e0658a}
+.av-boss{background:#eaf2fb;overflow:hidden}.av-mu{background:#1c6b3c}.av-pk{background:#fff;overflow:visible}
 .char b{font-size:13.5px}.char span{display:block;font-size:11.5px;color:var(--muted)}
 .desk{margin-top:8px;font-size:20px;letter-spacing:4px}
 .people{display:grid;gap:10px}.person{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
@@ -234,8 +234,8 @@ button{cursor:pointer}
       <div class="office-head"><b>대표 &amp; 뮤대리 오피스</b><span class="live">● 실시간 연결됨</span><div class="spacer"></div><span class="pill">업무 중</span><span class="pill">캐릭터 전환</span><button class="pill" id="officeToggle" type="button" aria-expanded="true">접기</button></div>
       <div class="rooms" id="officeRooms">
         <div class="room r1"><h3>대본·기획실</h3><p>주제 선정 · 시나리오</p><div class="char"><div class="avatar av-mu">뮤</div><div><b>뮤대리</b><span>제작 주도 · 검수</span></div></div><div class="desk">🖥️ 📚</div></div>
-        <div class="room r2"><h3>업로드·회의실</h3><p>최종 승인 · 업로드</p><div class="char"><div class="avatar av-boss">대</div><div><b>대표</b><span>크리에이터 · 운영</span></div></div><div class="desk">🖥️ 📅</div></div>
-        <div class="room r3"><h3>편집·제작실</h3><p>주제 제안 · 프레임 검수</p><div class="char"><div class="avatar av-pk">피</div><div><b>피클님</b><span>주제 제안 · 검수</span></div></div><div class="desk">🖥️ 🎬</div></div>
+        <div class="room r2"><h3>업로드·회의실</h3><p>최종 승인 · 업로드</p><div class="char"><div class="avatar av-boss"><svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#eaf2fb"/><path d="M12 46v-6a12 12 0 0 1 24 0v6Z" fill="#2f4a67"/><path d="M20 34h8l-4 7Z" fill="#fff"/><path d="M13 21c0 8 4.5 13.5 11 13.5S35 29 35 21c0-7-4.5-11.5-11-11.5S13 14 13 21Z" fill="#ffe3c7"/><path d="M11.5 22C9 13.5 14.5 5.5 24 5.5S39 13.5 36.5 22c-.6-3.2-2-6-4.5-7.8.3 1.6.2 3-.5 4.5-1.8-3.4-5-5.4-9-5.6-4.8-.3-8.6 2.2-10 6.2-.7-1.5-.9-3-.6-4.5-1.6 1.8-2.4 4.2-2.4 7.2Z" fill="#3a2a20"/><path d="M16.5 21.5q3-1.5 5.5-.4M26 21.1q2.5-1.1 5.5.4" fill="none" stroke="#3a2a20" stroke-width="1.9" stroke-linecap="round"/><circle cx="19.5" cy="24.5" r="2" fill="#26331a"/><circle cx="28.5" cy="24.5" r="2" fill="#26331a"/><circle cx="20.2" cy="23.8" r=".7" fill="#fff"/><circle cx="29.2" cy="23.8" r=".7" fill="#fff"/><path d="M20.5 30q3.5 2.8 7 0" fill="none" stroke="#26331a" stroke-width="1.9" stroke-linecap="round"/><circle cx="15.8" cy="28.3" r="2.1" fill="#f6b8c8" opacity=".75"/><circle cx="32.2" cy="28.3" r="2.1" fill="#f6b8c8" opacity=".75"/></svg></div><div><b>대표</b><span>크리에이터 · 운영</span></div></div><div class="desk">🖥️ 📅</div></div>
+        <div class="room r3"><h3>편집·제작실</h3><p>주제 제안 · 프레임 검수</p><div class="char"><div class="avatar av-pk"><svg viewBox="0 0 48 40" width="38" height="32" aria-hidden="true"><defs><radialGradient id="pkc" cx="40%" cy="30%" r="80%"><stop offset="0%" stop-color="#ffc7dd"/><stop offset="100%" stop-color="#f78fb8"/></radialGradient></defs><path d="M15 35C7.5 35 4 29.5 7 24.5 4.2 18.8 8.8 12.5 15 13.5 17 6.8 27 4.5 31.5 10.5 38.5 8.5 44 14.5 42 20.5 46 25.5 42 35 34 35Z" fill="url(#pkc)"/><ellipse cx="19" cy="22" rx="2.7" ry="4.4" fill="#191919"/><ellipse cx="29" cy="22" rx="2.7" ry="4.4" fill="#191919"/><circle cx="19.9" cy="20.4" r="0.9" fill="#fff"/><circle cx="29.9" cy="20.4" r="0.9" fill="#fff"/></svg></div><div><b>피클님</b><span>주제 제안 · 검수</span></div></div><div class="desk">🖥️ 🎬</div></div>
         <div class="room r4"><h3>자료·검수실</h3><p>공식 출처 · 검수 파일</p><div class="char"><div class="avatar av-mu">검</div><div><b>검수 보드</b><span>숫자 · 출처 확인</span></div></div><div class="desk">📁 📋</div></div>
       </div>
     </div>
@@ -260,7 +260,8 @@ button{cursor:pointer}
       <div class="msg-list" id="msgList"></div>
       <form class="composer" id="composer">
         <label for="msgInput" id="composerLabel">메시지 남기기</label>
-        <textarea id="msgInput" placeholder="주제 제안이나 검수 의견을 적어주세요." required></textarea>
+        <textarea id="msgInput" placeholder="주제 제안이나 검수 의견을 적어주세요."></textarea>
+        <div class="composer-row"><label class="btn-ghost" for="msgFile" style="cursor:pointer">📎 파일 첨부</label><input id="msgFile" type="file" accept=".mp4,.png,.jpg,.txt" hidden><span class="hint" id="msgFileName">mp4·png·jpg·txt, 50MB까지</span><button class="btn-ghost" id="msgFileClear" type="button" hidden>첨부 취소</button></div>
         <div class="composer-row">
           <span class="hint" id="composerHint">로그인한 이름으로 회의실에 남겨져요</span>
           <div class="spacer"></div>
@@ -313,9 +314,9 @@ button{cursor:pointer}
     <div class="panel" id="panel-people">
       <div class="panel-head"><h2>접속자</h2></div>
       <div class="people">
-        <div class="person"><div class="avatar av-boss">대</div><div><b>대표</b><div class="role">크리에이터 · 운영</div></div><div class="spacer"></div><span class="pill">업무 중 · 업로드·회의실</span></div>
+        <div class="person"><div class="avatar av-boss"><svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#eaf2fb"/><path d="M12 46v-6a12 12 0 0 1 24 0v6Z" fill="#2f4a67"/><path d="M20 34h8l-4 7Z" fill="#fff"/><path d="M13 21c0 8 4.5 13.5 11 13.5S35 29 35 21c0-7-4.5-11.5-11-11.5S13 14 13 21Z" fill="#ffe3c7"/><path d="M11.5 22C9 13.5 14.5 5.5 24 5.5S39 13.5 36.5 22c-.6-3.2-2-6-4.5-7.8.3 1.6.2 3-.5 4.5-1.8-3.4-5-5.4-9-5.6-4.8-.3-8.6 2.2-10 6.2-.7-1.5-.9-3-.6-4.5-1.6 1.8-2.4 4.2-2.4 7.2Z" fill="#3a2a20"/><path d="M16.5 21.5q3-1.5 5.5-.4M26 21.1q2.5-1.1 5.5.4" fill="none" stroke="#3a2a20" stroke-width="1.9" stroke-linecap="round"/><circle cx="19.5" cy="24.5" r="2" fill="#26331a"/><circle cx="28.5" cy="24.5" r="2" fill="#26331a"/><circle cx="20.2" cy="23.8" r=".7" fill="#fff"/><circle cx="29.2" cy="23.8" r=".7" fill="#fff"/><path d="M20.5 30q3.5 2.8 7 0" fill="none" stroke="#26331a" stroke-width="1.9" stroke-linecap="round"/><circle cx="15.8" cy="28.3" r="2.1" fill="#f6b8c8" opacity=".75"/><circle cx="32.2" cy="28.3" r="2.1" fill="#f6b8c8" opacity=".75"/></svg></div><div><b>대표</b><div class="role">크리에이터 · 운영</div></div><div class="spacer"></div><span class="pill">업무 중 · 업로드·회의실</span></div>
         <div class="person"><div class="avatar av-mu">뮤</div><div><b>뮤대리</b><div class="role">제작 주도 · 검수</div></div><div class="spacer"></div><span class="pill">업무 중 · 대본·기획실</span></div>
-        <div class="person"><div class="avatar av-pk">피</div><div><b>피클님</b><div class="role">주제 제안 · 프레임 검수</div></div><div class="spacer"></div><span class="pill">업무 중 · 편집·제작실</span></div>
+        <div class="person"><div class="avatar av-pk"><svg viewBox="0 0 48 40" width="38" height="32" aria-hidden="true"><defs><radialGradient id="pkc2" cx="40%" cy="30%" r="80%"><stop offset="0%" stop-color="#ffc7dd"/><stop offset="100%" stop-color="#f78fb8"/></radialGradient></defs><path d="M15 35C7.5 35 4 29.5 7 24.5 4.2 18.8 8.8 12.5 15 13.5 17 6.8 27 4.5 31.5 10.5 38.5 8.5 44 14.5 42 20.5 46 25.5 42 35 34 35Z" fill="url(#pkc2)"/><ellipse cx="19" cy="22" rx="2.7" ry="4.4" fill="#191919"/><ellipse cx="29" cy="22" rx="2.7" ry="4.4" fill="#191919"/><circle cx="19.9" cy="20.4" r="0.9" fill="#fff"/><circle cx="29.9" cy="20.4" r="0.9" fill="#fff"/></svg></div><div><b>피클님</b><div class="role">주제 제안 · 프레임 검수</div></div><div class="spacer"></div><span class="pill">업무 중 · 편집·제작실</span></div>
       </div>
       <p class="note">오피스를 나가면 접속 표시가 자동으로 사라져요.</p>
     </div>
@@ -506,6 +507,11 @@ tabs.forEach(function (tab) {
 });
 
 /* ---------- 회의실 ---------- */
+function attachBtn(body) {
+  var mm = String(body || "").match(/review-files\/([^\s)]+)/);
+  if (!mm) return "";
+  return '<div style="margin-top:8px"><button class="btn-ghost" type="button" data-attach="' + esc(mm[1]) + '">📎 첨부파일 열기/받기</button></div>';
+}
 function renderMessages(rows) {
   var list = $("msgList");
   $("msgCount").textContent = rows.length ? "최근 " + rows.length + "개" : "";
@@ -523,10 +529,12 @@ function renderMessages(rows) {
       (m.channel_scope ? '<span class="scope">' + esc(m.channel_scope) + "</span>" : "") +
       (m.is_decision ? '<span class="decision-tag">결정</span>' : "") +
       "<span>" + esc(fmtDate(m.created_at)) + "</span></div>" +
-      '<div class="msg-body">' + esc(m.body) + "</div></article>";
+      '<div class="msg-body">' + esc(m.body) + attachBtn(m.body) + "</div></article>";
   }).join("");
+  document.querySelectorAll("[data-attach]").forEach(function (btn) {
+    btn.addEventListener("click", function () { openFile(btn.dataset.attach, btn); });
+  });
 }
-
 var loadingMsgs = false;
 function loadMessages(scroll) {
   if (!session || loadingMsgs) return;
@@ -544,23 +552,81 @@ function loadMessages(scroll) {
 }
 $("refreshMsgs").addEventListener("click", function () { loadMessages(false); });
 
+var pendingFile = null;
+$("msgFile").addEventListener("change", function () {
+  var f = this.files && this.files[0];
+  pendingFile = null;
+  if (!f) { $("msgFileName").textContent = "mp4·png·jpg·txt, 50MB까지"; $("msgFileClear").hidden = true; return; }
+  if (!/\.(mp4|png|jpg|txt)$/i.test(f.name)) {
+    showError($("appError"), "첨부는 mp4·png·jpg·txt 파일만 가능해요.");
+    this.value = ""; return;
+  }
+  if (f.size > 50 * 1024 * 1024) {
+    showError($("appError"), "첨부 파일은 50MB까지 가능해요.");
+    this.value = ""; return;
+  }
+  pendingFile = f;
+  showError($("appError"), "");
+  $("msgFileName").textContent = "📎 " + f.name + " (" + fmtSize(f.size) + ")";
+  $("msgFileClear").hidden = false;
+});
+$("msgFileClear").addEventListener("click", function () {
+  pendingFile = null; $("msgFile").value = "";
+  $("msgFileName").textContent = "mp4·png·jpg·txt, 50MB까지";
+  this.hidden = true;
+});
+function uploadAttachment(file) {
+  var ext = (file.name.match(/\.[^.]+$/) || [".txt"])[0].toLowerCase();
+  var base = file.name.replace(/\.[^.]+$/, "").replace(/[^A-Za-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "file";
+  var day = new Date().toISOString().slice(0, 10);
+  var path = "hanip/chat/" + day + "/" + Date.now() + "-" + base + ext;
+  return fetch(SUPABASE_URL + "/storage/v1/object/" + BUCKET + "/" +
+      path.split("/").map(encodeURIComponent).join("/"), {
+    method: "POST",
+    headers: {
+      apikey: PUBLISHABLE_KEY,
+      Authorization: "Bearer " + session.accessToken,
+      "Content-Type": file.type || "application/octet-stream",
+      "x-upsert": "false"
+    },
+    body: file
+  }).then(function (res) {
+    if (!res.ok) return readError(res).then(function (msg) {
+      var e = new Error("파일 첨부에 실패했어요: " + msg); e.status = res.status; throw e;
+    });
+    return path;
+  }, function () { throw new Error("파일 첨부에 실패했어요. 네트워크를 확인해주세요."); });
+}
 $("composer").addEventListener("submit", function (ev) {
   ev.preventDefault();
   var body = $("msgInput").value.trim();
-  if (!body || !session) return;
+  if ((!body && !pendingFile) || !session) return;
   if (!AUTHOR_LABELS[session.role]) {
     showError($("appError"), "계정 역할 정보가 없어 메시지를 남길 수 없어요. 다시 로그인해주세요.");
     return;
   }
   var btn = $("sendBtn");
-  btn.disabled = true; btn.textContent = "보내는 중…";
+  btn.disabled = true; btn.textContent = pendingFile ? "첨부 중…" : "보내는 중…";
   showError($("appError"), "");
-  api("/rest/v1/messages", {
-    method: "POST",
-    headers: { Prefer: "return=representation" },
-    body: JSON.stringify({ author: session.role, body: body, channel_scope: "hanip" })
+  var file = pendingFile;
+  var ready = file ? uploadAttachment(file) : Promise.resolve(null);
+  ready.then(function (path) {
+    var full = body;
+    if (path) {
+      var line = "📎 첨부파일: " + file.name + " (review-files/" + path + ")";
+      full = full ? full + "\n" + line : line;
+    }
+    btn.textContent = "보내는 중…";
+    return api("/rest/v1/messages", {
+      method: "POST",
+      headers: { Prefer: "return=representation" },
+      body: JSON.stringify({ author: session.role, body: full, channel_scope: "hanip" })
+    });
   }).then(function () {
     $("msgInput").value = "";
+    pendingFile = null; $("msgFile").value = "";
+    $("msgFileName").textContent = "mp4·png·jpg·txt, 50MB까지";
+    $("msgFileClear").hidden = true;
     loadMessages(true);
   }).catch(function (e) { guard(e); })
     .then(function () { btn.disabled = false; btn.textContent = "보내기"; });
